@@ -1,0 +1,358 @@
+/* Custom Color Theme for APK Manager */
+/* New Colors: #050E3C (Primary Dark), #002455 (Primary Light), #DC0000 (Accent Red), #FF3838 (Accent Red Light) */
+
+:root {
+    --primary-dark: #050E3C;
+    --primary-light: #002455;
+    --accent-red: #DC0000;
+    --accent-red-light: #FF3838;
+    --primary-hover: #001a3d;
+    --primary-light-hover: #001d47;
+    --accent-red-hover: #b30000;
+    --accent-red-light-hover: #e62e2e;
+    --text-light: #ffffff;
+    --text-muted: #b0b0b0;
+    --bg-light: #f8f9fa;
+    --border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary-light) !important;
+    border-color: var(--primary-light) !important;
+    color: var(--text-light) !important;
+    text-decoration: none !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-light-hover) !important;
+    border-color: var(--primary-light-hover) !important;
+    color: var(--text-light) !important;
+}
+
+.btn-primary:focus {
+    background-color: var(--primary-light) !important;
+    border-color: var(--primary-light) !important;
+    color: var(--text-light) !important;
+    box-shadow: 0 0 0 0.2rem rgba(0, 37, 85, 0.25) !important;
+}
+
+.btn-danger, .btn-red {
+    background-color: var(--accent-red) !important;
+    border-color: var(--accent-red) !important;
+    color: var(--text-light) !important;
+}
+
+.btn-danger:hover, .btn-red:hover {
+    background-color: var(--accent-red-hover) !important;
+    border-color: var(--accent-red-hover) !important;
+    color: var(--text-light) !important;
+}
+
+.btn-outline-primary {
+    color: var(--primary-light) !important;
+    border-color: var(--primary-light) !important;
+    background-color: transparent !important;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-light) !important;
+    border-color: var(--primary-light) !important;
+    color: var(--text-light) !important;
+}
+
+.btn-outline-danger, .btn-outline-red {
+    color: var(--accent-red) !important;
+    border-color: var(--accent-red) !important;
+    background-color: transparent !important;
+}
+
+.btn-outline-danger:hover, .btn-outline-red:hover {
+    background-color: var(--accent-red) !important;
+    border-color: var(--accent-red) !important;
+    color: var(--text-light) !important;
+}
+
+/* Download Button */
+.btn-download {
+    background: linear-gradient(45deg, var(--accent-red), var(--accent-red-light)) !important;
+    border: none !important;
+    color: var(--text-light) !important;
+}
+
+.btn-download:hover {
+    background: linear-gradient(45deg, var(--accent-red-hover), var(--accent-red-light-hover)) !important;
+    color: var(--text-light) !important;
+}
+
+/* Version Badge */
+.version-badge {
+    background: linear-gradient(45deg, var(--primary-dark), var(--primary-light)) !important;
+    color: var(--text-light) !important;
+}
+
+/* Background Colors */
+.bg-primary {
+    background-color: var(--primary-dark) !important;
+}
+
+.bg-primary-light {
+    background-color: var(--primary-light) !important;
+}
+
+.bg-red, .bg-danger {
+    background-color: var(--accent-red) !important;
+}
+
+.bg-red-light {
+    background-color: var(--accent-red-light) !important;
+}
+
+/* Text Colors */
+.text-primary {
+    color: var(--primary-light) !important;
+}
+
+.text-primary-dark {
+    color: var(--primary-dark) !important;
+}
+
+.text-red, .text-danger {
+    color: var(--accent-red) !important;
+}
+
+.text-red-light {
+    color: var(--accent-red-light) !important;
+}
+
+/* Border Colors */
+.border-primary {
+    border-color: var(--primary-light) !important;
+}
+
+.border-red, .border-danger {
+    border-color: var(--accent-red) !important;
+}
+
+/* Badges */
+.badge.bg-primary {
+    background-color: var(--primary-light) !important;
+}
+
+.badge.bg-primary-dark {
+    background-color: var(--primary-dark) !important;
+}
+
+.badge.bg-red, .badge.bg-danger {
+    background-color: var(--accent-red) !important;
+}
+
+.badge.bg-red-light {
+    background-color: var(--accent-red-light) !important;
+}
+
+/* Alerts */
+.alert-success {
+    background-color: rgba(220, 0, 0, 0.1) !important;
+    border-color: var(--accent-red) !important;
+    color: var(--accent-red-hover) !important;
+}
+
+.alert-danger, .alert-red {
+    background-color: rgba(220, 0, 0, 0.15) !important;
+    border-color: var(--accent-red) !important;
+    color: var(--accent-red) !important;
+}
+
+.alert-primary {
+    background-color: rgba(0, 37, 85, 0.1) !important;
+    border-color: var(--primary-light) !important;
+    color: var(--primary-light) !important;
+}
+
+/* Progress Bars */
+.progress-bar {
+    background-color: var(--primary-light) !important;
+}
+
+.progress-bar.bg-red, .progress-bar.bg-danger {
+    background-color: var(--accent-red) !important;
+}
+
+/* Links */
+a {
+    color: var(--primary-light) !important;
+}
+
+a:hover {
+    color: var(--primary-light-hover) !important;
+}
+
+/* Form Controls */
+.form-control:focus {
+    border-color: var(--primary-light) !important;
+    box-shadow: 0 0 0 0.2rem rgba(0, 37, 85, 0.25) !important;
+}
+
+.form-select:focus {
+    border-color: var(--primary-light) !important;
+    box-shadow: 0 0 0 0.2rem rgba(0, 37, 85, 0.25) !important;
+}
+
+/* Pagination */
+.page-link {
+    color: var(--primary-light) !important;
+}
+
+.page-link:hover {
+    color: var(--primary-light-hover) !important;
+    background-color: rgba(0, 37, 85, 0.1) !important;
+}
+
+.page-item.active .page-link {
+    background-color: var(--primary-light) !important;
+    border-color: var(--primary-light) !important;
+}
+
+/* Custom Elements */
+.navbar-brand {
+    color: var(--text-light) !important;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.nav-link:hover {
+    color: var(--text-light) !important;
+}
+
+/* Card Headers */
+.card-header {
+    background-color: rgba(0, 37, 85, 0.05) !important;
+    border-bottom: 1px solid rgba(0, 37, 85, 0.1) !important;
+}
+
+/* Table Hover */
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 37, 85, 0.05) !important;
+}
+
+/* Custom Gradients */
+.gradient-primary {
+    background: linear-gradient(45deg, var(--primary-dark), var(--primary-light)) !important;
+}
+
+.gradient-red {
+    background: linear-gradient(45deg, var(--accent-red), var(--accent-red-light)) !important;
+}
+
+/* File Size Text */
+.file-size {
+    color: var(--text-muted) !important;
+    font-size: 0.9em !important;
+}
+
+/* Upload Loading Indicator */
+.upload-loading {
+    display: inline-flex !important;
+    align-items: center;
+}
+
+.upload-text {
+    display: inline-flex !important;
+    align-items: center;
+}
+
+.progress-bar {
+    background-color: var(--primary-light) !important;
+}
+
+.progress-bar-striped {
+    background-image: linear-gradient(45deg, rgba(255,255,255,.15) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.15) 50%, rgba(255,255,255,.15) 75%, transparent 75%, transparent) !important;
+}
+
+.upload-progress-text {
+    color: var(--primary-light) !important;
+    font-weight: 500 !important;
+    font-size: 0.9em !important;
+}
+
+/* Spinner Animation */
+.fa-spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Button Loading State */
+.btn:disabled {
+    opacity: 0.7 !important;
+    cursor: not-allowed !important;
+}
+
+/* Upload Form Enhancements */
+.upload-form {
+    position: relative;
+}
+
+.upload-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.95);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    border-radius: 0.375rem;
+    backdrop-filter: blur(2px);
+}
+
+.upload-overlay.show {
+    display: flex;
+}
+
+/* Spinner Animation */
+.spinner-border {
+    animation: spinner-border 0.75s linear infinite;
+}
+
+@keyframes spinner-border {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Loading State for Form */
+.form-loading {
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.form-loading input,
+.form-loading textarea,
+.form-loading select,
+.form-loading button {
+    pointer-events: none;
+}
+
+/* Dark Navbar */
+.navbar-dark {
+    background-color: var(--primary-dark) !important;
+}
+
+/* Client Interface Specific */
+.client-navbar {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-light)) !important;
+}
+
+/* Developer Interface Specific */
+.developer-navbar {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-light)) !important;
+}

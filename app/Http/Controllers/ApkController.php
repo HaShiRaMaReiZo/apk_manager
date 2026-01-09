@@ -10,9 +10,6 @@ use Illuminate\Support\Str;
 
 class ApkController extends Controller
 {
-    /**
-     * Display a listing of APK files
-     */
     public function index()
     {
         $apks = Apk::active()
@@ -22,21 +19,15 @@ class ApkController extends Controller
         return view('apks.index', compact('apks'));
     }
 
-    /**
-     * Show the form for creating a new APK
-     */
     public function create()
     {
         return view('apks.create');
     }
 
-    /**
-     * Store a newly uploaded APK file
-     */
     public function store(Request $request)
     {
         $request->validate([
-            'apk_file' => 'required|file|mimes:apk|max:102400', // Max 100MB
+            'apk_file' => 'required|file|mimes:apk|max:102400',
             'app_name' => 'required|string|max:255',
             'package_name' => 'required|string|max:255',
             'version_name' => 'required|string|max:255',
@@ -47,13 +38,10 @@ class ApkController extends Controller
 
         $file = $request->file('apk_file');
         
-        // Generate unique filename
         $filename = Str::slug($request->app_name) . '_v' . $request->version_code . '_' . time() . '.apk';
         
-        // Store file in public disk
         $filePath = $file->storeAs('apks', $filename, 'public');
 
-        // Check if this is a new version of existing app
         $existingApk = Apk::where('package_name', $request->package_name)
             ->where('version_code', $request->version_code)
             ->first();
@@ -62,11 +50,9 @@ class ApkController extends Controller
             return back()->withErrors(['version_code' => 'This version already exists for this package.']);
         }
 
-        // Mark previous versions as not latest
         Apk::where('package_name', $request->package_name)
             ->update(['is_latest' => false]);
 
-        // Create new APK record
         $apk = Apk::create([
             'app_name' => $request->app_name,
             'package_name' => $request->package_name,
@@ -84,17 +70,11 @@ class ApkController extends Controller
             ->with('success', 'APK uploaded successfully!');
     }
 
-    /**
-     * Display the specified APK
-     */
     public function show(Apk $apk)
     {
         return view('apks.show', compact('apk'));
     }
 
-    /**
-     * Download the APK file
-     */
     public function download(Apk $apk)
     {
         if (!$apk->is_active) {
@@ -107,15 +87,11 @@ class ApkController extends Controller
             abort(404, 'File not found');
         }
 
-        // Increment download count
         $apk->incrementDownloadCount();
 
         return response()->download($filePath, $apk->file_name);
     }
 
-    /**
-     * Get download link for sharing
-     */
     public function getDownloadLink(Apk $apk)
     {
         if (!$apk->is_active) {
@@ -131,9 +107,6 @@ class ApkController extends Controller
         ]);
     }
 
-    /**
-     * Get latest version of an app
-     */
     public function getLatestVersion(Request $request)
     {
         $packageName = $request->get('package_name');
@@ -160,9 +133,6 @@ class ApkController extends Controller
         ]);
     }
 
-    /**
-     * Toggle APK active status
-     */
     public function toggleStatus(Apk $apk)
     {
         $apk->update(['is_active' => !$apk->is_active]);
@@ -170,15 +140,10 @@ class ApkController extends Controller
         return back()->with('success', 'APK status updated successfully!');
     }
 
-    /**
-     * Delete APK
-     */
     public function destroy(Apk $apk)
     {
-        // Delete file from storage
         Storage::disk('public')->delete($apk->file_path);
         
-        // Delete record
         $apk->delete();
         
         return redirect()->route('apks.index')

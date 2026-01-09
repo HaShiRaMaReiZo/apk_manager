@@ -12,6 +12,7 @@ class Apk extends Model
         'package_name',
         'version_name',
         'version_code',
+        'folder',
         'file_path',
         'file_name',
         'file_size',
@@ -30,17 +31,11 @@ class Apk extends Model
         'download_count' => 'integer'
     ];
 
-    /**
-     * Get the download URL for the APK file
-     */
     public function getDownloadUrlAttribute()
     {
-        return route('apk.download', $this->id);
+        return route('client.download', $this->id);
     }
 
-    /**
-     * Get the file size in human readable format
-     */
     public function getFileSizeHumanAttribute()
     {
         $bytes = $this->file_size;
@@ -53,25 +48,16 @@ class Apk extends Model
         return round($bytes, 2) . ' ' . $units[$i];
     }
 
-    /**
-     * Scope to get only active APKs
-     */
     public function scopeActive($query)
     {
         return $query->where('is_active', true);
     }
 
-    /**
-     * Scope to get the latest version of each app
-     */
     public function scopeLatest($query)
     {
         return $query->where('is_latest', true);
     }
 
-    /**
-     * Increment download count
-     */
     public function incrementDownloadCount()
     {
         $this->increment('download_count');
